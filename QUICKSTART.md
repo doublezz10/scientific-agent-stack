@@ -10,7 +10,7 @@
 # Install OpenCode CLI (https://opencode.ai/docs)
 
 # Clone this repo
-git clone https://github.com/YOUR_USERNAME/scientific-agent-stack.git
+git clone https://github.com/doublezz10/scientific-agent-stack.git
 cd scientific-agent-stack
 
 # Copy agents
