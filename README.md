@@ -18,15 +18,14 @@ cp -r scientific/* ~/.config/opencode/agent/subagents/
 cp -r infrastructure/* ~/.config/opencode/agent/subagents/
 ```
 
-### 2. Start Here (Primary Entry Point)
+### 2. Start Here
 
 ```bash
-# ScientificAgent handles most requests and routes to specialists as needed
 opencode --agent ScientificAgent
-> "new analysis: I want to decode choice behavior from neural data"
-> "check my script: Analysis/neurons/run_pca.m"
-> "review my figures for Nature"
-> "critique my delay epoch findings"
+> "new analysis: I want to test whether my experimental manipulation affects behavior"
+> "check my script: Analysis/run_model.m"
+> "review my figures for journal submission"
+> "critique my main findings"
 ```
 
 ---
@@ -36,7 +35,7 @@ opencode --agent ScientificAgent
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │                         YOU                                          │
-│    "I want to analyze how neural activity encodes delay duration"    │
+│    "I want to analyze how X affects Y in my experiment"           │
 └─────────────────────────────────────────────────────────────────────┘
                                   │
                                   ▼
@@ -90,6 +89,7 @@ opencode --agent ScientificAgent
 - Complex requests that span multiple agents
 
 ### Call Specialists Directly for:
+
 | Request Type | Agent |
 |-------------|-------|
 | New analysis from scratch | `AnalysisBuilder` |
@@ -114,72 +114,62 @@ Here's how these agents work together across a typical analysis:
 
    ┌─────────────────┐
    │  NEW ANALYSIS   │
-   │                 │
    │  Call:          │
    │  AnalysisBuilder│
    └────────┬────────┘
-            │
             ▼
    ┌─────────────────────────────────────────────────────────────┐
-   │  AnalysisBuilder creates a plan:                           │
+   │  Creates a plan:                                           │
    │  • Surveys existing work                                    │
-   │  • Defines inputs, outputs, intermediates                  │
-   │  • Specifies three-phase approach                          │
-   │  • Determines statistical approach                         │
-   │  Output: inputs.md with full plan                         │
+   │  • Defines inputs, outputs, intermediates                 │
+   │  • Specifies analysis approach                             │
+   │  Output: Structured plan document                          │
    └─────────────────────────────────────────────────────────────┘
             │
             ▼
    ┌─────────────────┐
-   │  WRITING CODE   │
-   │                 │
-   │  Call:          │
+   │  WRITING CODE  │
+   │  Call:         │
    │  WorkflowChecker│
    └────────┬────────┘
-            │
             ▼
    ┌─────────────────────────────────────────────────────────────┐
-   │  WorkflowChecker reviews:                                   │
-   │  • Logic: does code do what it claims?                     │
-   │  • Conventions: naming, filtering, parameters              │
-   │  • Common bugs: dimension mismatches, NaN propagation       │
+   │  Reviews code:                                              │
+   │  • Logic: does code do what it claims?                    │
+   │  • Conventions: naming, filtering, parameters             │
+   │  • Common bugs: dimension mismatches, NaN propagation      │
    │  Output: Structured review with severity levels            │
    └─────────────────────────────────────────────────────────────┘
             │
             ▼
    ┌─────────────────┐
    │  MAKING FIGURES │
-   │                 │
    │  Call:          │
    │  VizCurator     │
    └────────┬────────┘
-            │
             ▼
    ┌─────────────────────────────────────────────────────────────┐
-   │  VizCurator ensures:                                        │
-   │  • Journal-specific dimensions and DPI                     │
-   │  • Consistent typography and colors                        │
+   │  Ensures:                                                   │
+   │  • Journal-specific dimensions and DPI                    │
+   │  • Consistent typography and colors                         │
    │  • Colorblind-safe palettes                                │
-   │  • Gestalt principles (proximity, similarity)              │
    │  Output: Publication-ready figures                         │
    └─────────────────────────────────────────────────────────────┘
             │
             ▼
    ┌─────────────────┐
    │  ANALYSIS DONE  │
-   │                 │
    │  Call:          │
    │  Reviewer2      │
    └────────┬────────┘
-            │
             ▼
    ┌─────────────────────────────────────────────────────────────┐
-   │  Reviewer2 attacks:                                         │
-   │  • Statistical validity (power, multiple comparisons)       │
-   │  • Alternative interpretations                              │
-   │  • Methodological concerns                                  │
-   │  • Replicability (leave-one-out, parameter sensitivity)    │
-   │  Output: Structured critique with severity (FATAL/POLISH)   │
+   │  Attacks from multiple angles:                              │
+   │  • Statistical validity (power, multiple comparisons)      │
+   │  • Alternative interpretations                             │
+   │  • Methodological concerns                                 │
+   │  • Replicability                                          │
+   │  Output: Structured critique with severity (FATAL/POLISH)  │
    └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -201,22 +191,16 @@ Call: "new analysis", "plan this", "start from scratch"
 - Surveys existing analyses to avoid duplication
 - Verifies data availability and scope
 - Researches relevant methods
-- Produces `inputs.md`-style plan with:
+- Produces structured plan with:
   - Clear inputs, outputs, intermediates
-  - Three-phase approach (debug → full → time-resolved)
-  - Statistical approach (LME, corrections)
+  - Analysis approach (debug → full → time-resolved if applicable)
+  - Statistical approach
   - Success criteria and acceptance gates
-
-**Three-phase pattern:**
-1. **Debug**: Single session, one subject — verify code runs
-2. **Full**: All subjects, all sessions — hierarchical analysis
-3. **Time-resolved**: Sliding windows, multiple comparisons corrected
 
 **Example usage:**
 ```
 > opencode --agent AnalysisBuilder
-> "new analysis: I want to test whether neural dimensionality 
-   increases during the delay epoch across brain regions"
+> "new analysis: I want to test the effect of condition X on outcome Y"
 ```
 
 ---
@@ -238,22 +222,21 @@ Call: "check my script", "review code", "is this correct"
 - Will results be interpretable?
 
 **Mode B: Convention Enforcement**
-- TrialType indexing correct?
 - Data scope correct (all subjects)?
-- Brain region names mapped?
 - Naming conventions followed?
+- Filtering applied correctly?
 
 **Common bugs it catches:**
-- Missing break/invalid trial filtering
+- Missing validity filters
 - Dimension mismatches in preallocation
 - NaN propagation from empty conditions
-- Wrong file type for analysis (e.g., standard vs. extended time windows)
+- Wrong file type for analysis
 - Hardcoded parameters that should be variable
 
 **Example usage:**
 ```
 > opencode --agent WorkflowChecker
-> "check my script: Analysis/neurons/30_single_neurons/run_decoding.m"
+> "check my script: Analysis/run_model.m"
 ```
 
 ---
@@ -295,8 +278,7 @@ Call: "review plots", "check figures", "does this look right"
 **Example usage:**
 ```
 > opencode --agent VizCurator
-> "review plots: I just finished figures 3 and 4, 
-   these are going to Nature Neuroscience"
+> "review plots: figures/fig1.png"
 ```
 
 ---
@@ -313,20 +295,20 @@ Call: "critique", "find holes", "devil's advocate"
 
 1. **Statistical validity**
    - Sample size sufficient for claims?
-   - Trials independent within subjects?
-   - LME properly specified?
+   - Observations independent within subjects?
+   - Statistical tests appropriate for data structure?
    - Multiple comparisons addressed?
    - Effect sizes meaningful?
 
 2. **Logical validity**
    - Simpler explanation possible?
    - Confounds controlled?
-   - Motor confounds ruled out?
+   - Alternative interpretations plausible?
 
 3. **Methodological correctness**
    - Right time window aligned?
-   - Smoothing parameters justified?
-   - Z-scoring applied correctly?
+   - Parameters justified?
+   - preprocessing appropriate?
 
 4. **Replicability**
    - Robust to leave-one-out?
@@ -334,9 +316,8 @@ Call: "critique", "find holes", "devil's advocate"
    - All subjects showing pattern?
 
 5. **Generality**
-   - Beyond this specific task?
-   - Timing-specific or general?
-   - Region-appropriate claims?
+   - Beyond this specific paradigm?
+   - Findings likely generalize?
 
 **Severity classification:**
 - 🔴 **FATAL**: Result likely wrong — must fix
@@ -347,8 +328,7 @@ Call: "critique", "find holes", "devil's advocate"
 **Example usage:**
 ```
 > opencode --agent Reviewer2
-> "critique: I found that OFC neurons encode delay duration 
-   throughout the delay epoch. What could be wrong with this?"
+> "critique: I found that condition X affects outcome Y. What could be wrong?"
 ```
 
 ---
@@ -357,39 +337,17 @@ Call: "critique", "find holes", "devil's advocate"
 
 These agents provide foundational capabilities from [OpenAgentsControl](https://github.com/darrenhinde/OpenAgentsControl).
 
-#### ContextScout
-```
-Call: "find context", "what files exist", "discover files"
-```
-Finds relevant files using glob, read, and grep.
-
-#### TaskManager
-```
-Call: "break this down", "plan tasks", "create a task list"
-```
-Breaks complex features into atomic, verifiable subtasks with dependency tracking.
-
-#### DocWriter
-```
-Call: "write docs", "document this", "create README"
-```
-Creates and maintains documentation.
-
-#### PatternAnalyst
-```
-Call: "find patterns", "show me similar code", "find examples"
-```
-Locates code patterns that can serve as templates.
-
-#### ContextOrganizer
-```
-Call: "organize context", "create context files", "set up knowledge base"
-```
-Creates modular context files for knowledge management.
+| Agent | Call When |
+|-------|-----------|
+| **ContextScout** | "find files", "what exists" |
+| **TaskManager** | "break this down", "plan tasks" |
+| **DocWriter** | "write docs", "document this" |
+| **PatternAnalyst** | "find patterns", "show me similar" |
+| **ContextOrganizer** | "organize context", "create context files" |
 
 ---
 
-## Decision Guide: Which Agent Do I Call?
+## Decision Guide
 
 ```
 START: What do you need?
@@ -406,17 +364,14 @@ START: What do you need?
 ├── "I finished an analysis and want critique"
 │   └── → Reviewer2
 │
-├── "I need to find a file or understand what's in the project"
+├── "I need to find a file"
 │   └── → ContextScout
 │
-├── "My analysis is complex and I need to break it down"
+├── "My task is complex and needs breakdown"
 │   └── → TaskManager
 │
-├── "I need documentation written"
-│   └── → DocWriter
-│
-└── "I want to find similar existing code"
-    └── → PatternAnalyst
+└── "I need documentation"
+    └── → DocWriter
 ```
 
 ---
@@ -432,71 +387,41 @@ START: What do you need?
 git clone https://github.com/your-username/scientific-agent-stack.git
 cd scientific-agent-stack
 
-# 3. Copy all agents to your OpenCode agents folder
+# 3. Copy agents to your OpenCode folder
 mkdir -p ~/.config/opencode/agent/subagents/
 cp -r scientific/* ~/.config/opencode/agent/subagents/
 cp -r infrastructure/* ~/.config/opencode/agent/subagents/
-
-# 4. Verify installation
-opencode --list-agents | grep -E "AnalysisBuilder|WorkflowChecker|VizCurator|Reviewer2"
 ```
 
 ### Option 2: Project-Specific Install
 
 ```bash
-# Copy agents to a specific project's .opencode folder
-cp -r scientific/* /path/to/your/project/.opencode/agent/subagents/
-cp -r infrastructure/* /path/to/your/project/.opencode/agent/subagents/
-```
-
-### Option 3: Via OpenAgentsControl
-
-```bash
-# If you already have OpenAgentsControl installed
-# Add as upstream and merge
-git remote add upstream https://github.com/darrenhinde/OpenAgentsControl.git
-git fetch upstream
-# Then selectively copy scientific agents
-cp scientific/* ~/.config/opencode/agent/subagents/
+# Copy to a specific project's .opencode folder
+cp -r scientific/* /path/to/project/.opencode/agent/subagents/
+cp -r infrastructure/* /path/to/project/.opencode/agent/subagents/
 ```
 
 ---
 
 ## Customization
 
-These agents are **generic templates** — adapt them for your specific project.
+These agents are **generic templates**. For your project:
 
-### For Your Project
+### 1. Create context files
 
-1. **Create project context files** in `.opencode/context/`:
-   ```
-   .opencode/context/
-   ├── project.md          # Your subjects, task design, data structure
-   ├── conventions.md      # Naming, file organization
-   ├── statistics.md       # Your statistical approach
-   └── regions.md          # Brain regions, electrode mappings
-   ```
-
-2. **Edit agent files** to reference your context:
-   - Replace `Subject1/2/3/4` with your subject IDs
-   - Add your measurement parameters
-   - Customize color palettes for conditions
-
-3. **Add trigger phrases** specific to your workflow
-
-### Example: Adding Your Subjects
-
-In `scientific/analysis-builder.md`, replace:
-```markdown
-## Data Scope
-- Subjects: Subject1, Subject2, Subject3, Subject4
+```bash
+mkdir -p .opencode/context/
 ```
 
-With your actual subjects:
-```markdown
-## Data Scope
-- Subjects: Batman, Burr, Mimic, Robin
-```
+Create files like:
+- `project.md` — Your subjects, task design, data structure
+- `conventions.md` — Naming, file organization
+- `statistics.md` — Your statistical approach
+- `parameters.md` — Task timing, measurement parameters
+
+### 2. Agents will read your context
+
+The agents reference your context files for project-specific details. See `AGENTS.md` or `CONTEXT.md` in your project root for the structure.
 
 ---
 
@@ -506,7 +431,7 @@ With your actual subjects:
 2. **Human in the loop**: Agents propose, humans approve
 3. **Structured checklists**: Systematic verification, nothing missed
 4. **Severity classification**: Fatal flaws vs. polish issues
-5. **Three-phase pattern**: Debug → Scale → Time-resolved
+5. **Three-phase pattern**: Debug → Scale → Time-resolved (when applicable)
 
 ---
 
@@ -517,7 +442,6 @@ Contributions welcome! Please:
 1. Follow MIT license (keep attribution)
 2. Test agents with real scientific workflows
 3. Update documentation for changes
-4. Add your domain-specific adaptations
 
 ---
 
@@ -529,14 +453,6 @@ Contributions welcome! Please:
 - Source: https://github.com/darrenhinde/OpenAgentsControl
 - Copyright (c) 2025 Darren Hinde
 - See individual agent files for detailed attribution
-
----
-
-## Resources
-
-- [OpenAgentsControl](https://github.com/darrenhinde/OpenAgentsControl) — Framework this builds on
-- [OpenCode CLI](https://opencode.ai) — The AI coding agent platform
-- [Example Scientific Workflow](docs/WORKFLOW.md) — Full analysis example
 
 ---
 

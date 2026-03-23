@@ -31,18 +31,18 @@ opencode --agent ScientificAgent
 
 Try saying:
 ```
-"new analysis: I want to test whether neural activity encodes delay duration"
+"new analysis: I want to test whether X affects Y in my experiment"
 
-"check my script: Analysis/neurons/run_psth.m"
+"check my script: Analysis/run_model.m"
 
-"review my figures for Nature Neuroscience publication"
+"review my figures for journal submission"
 
-"I found that OFC neurons encode choice — critique this"
+"I found that condition A affects outcome B — critique this"
 ```
 
 **What happens:**
 1. ScientificAgent understands your request
-2. Routes to AnalysisBuilder, WorkflowChecker, VizCurator, or Reviewer2
+2. Routes to the right specialized agent
 3. Synthesizes results and suggests next steps
 
 ---
@@ -54,30 +54,26 @@ For a complete analysis, use each agent in sequence:
 ### Step 1: Plan
 ```bash
 opencode --agent AnalysisBuilder
-> "new analysis: decode choice behavior from delay epoch neural activity"
+> "new analysis: test effect of condition X on outcome Y"
 ```
-Creates: inputs.md with inputs, outputs, three-phase approach, statistical plan
 
 ### Step 2: Implement & Review
 ```bash
 opencode --agent WorkflowChecker
-> "check my script: Analysis/neurons/30_decoding/run_lda.m"
+> "check my script: Analysis/run_model.m"
 ```
-Reviews: Logic verification, convention enforcement, common bugs
 
 ### Step 3: Polish Figures
 ```bash
 opencode --agent VizCurator
-> "review plots: figures/fig2_decoding.png"
+> "review plots: figures/fig1.png"
 ```
-Ensures: Journal specs, typography, colorblind-safe palettes
 
 ### Step 4: Critique
 ```bash
 opencode --agent Reviewer2
-> "critique: I found 70% decoding accuracy in OFC during delay epoch"
+> "critique: I found that condition A affects outcome B. What could be wrong?"
 ```
-Attacks: Statistical validity, alternative interpretations, replicability
 
 ---
 
@@ -96,7 +92,7 @@ ScientificAgent → AnalysisBuilder → WorkflowChecker → VizCurator → Revie
 | What You Want | Agent to Call | Example Phrase |
 |--------------|---------------|----------------|
 | **Most requests** | `ScientificAgent` | "I want to analyze..." |
-| Plan new analysis | `AnalysisBuilder` | "new analysis: decode choice..." |
+| Plan new analysis | `AnalysisBuilder` | "new analysis: test effect of X..." |
 | Review code | `WorkflowChecker` | "check my script: ..." |
 | Review figures | `VizCurator` | "review plots for Nature..." |
 | Critique results | `Reviewer2` | "critique: I found that..." |

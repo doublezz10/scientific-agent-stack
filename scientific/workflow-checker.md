@@ -135,12 +135,12 @@ results[n, :] = mean_fr_unit
 ```r
 # WRONG - NaN from empty conditions
 fr_by_condition <- rep(NA, 3)
-fr_by_condition[1] <- mean(fr[delay_cond == 1])  # If no trials: NA!
-fr_by_condition[2] <- mean(fr[delay_cond == 2])  # NA propagates to summary stats
+fr_by_condition[1] <- mean(fr[condition == 1])  # If no observations: NA!
+fr_by_condition[2] <- mean(fr[condition == 2])  # NA propagates to summary stats
 
-# CORRECT - check trial counts first
-n_condition_1 <- sum(delay_cond == 1)
-if (n_condition_1 < 3) warning(paste("Few trials for condition 1:", n_condition_1))
+# CORRECT - check observation counts first
+n_condition_1 <- sum(condition == 1)
+if (n_condition_1 < 3) warning(paste("Few observations for condition 1:", n_condition_1))
 ```
 
 ### 3. Indexing Errors with Logical Masks
@@ -179,7 +179,7 @@ for c in range(1, 4):
 data = load_standard_file(subject)  # May not contain full temporal extent
 
 # CORRECT - verify file contains required time window
-if required_analysis in ['delay', 'trace', 'maintenance']:
+if required_analysis in ['temporal', 'epoch', 'window']:
     data = load_extended_file(subject)  # Files with 'extended' or 'full' in name
     assert data.duration >= required_window, f"Insufficient duration: {data.duration}"
 ```

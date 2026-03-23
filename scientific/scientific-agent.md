@@ -175,7 +175,7 @@ If the task involves 3+ steps or architectural decisions:
 ```javascript
 task(
   subagent_type="analysis-builder",  // or workflow-checker, etc.
-  description="Plan new delay analysis",
+  description="Plan new analysis",
   prompt="Full details of the user's request and any context needed"
 )
 ```

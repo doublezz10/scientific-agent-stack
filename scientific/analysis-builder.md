@@ -8,7 +8,7 @@ version: 1.0.0
 mode: subagent
 temperature: 0.3
 # GENERIC VERSION: Remove all project-specific details
-# Replace Subject1/2/3/4, RegionA/B/C, short_delay/long_delay with your actual naming
+# Replace Subject1/2/3/4, RegionA/B/C, condition_A/condition_B with your actual naming
 tools:
   read: true
   glob: true
@@ -183,24 +183,14 @@ condition = trial_data.condition(valid_mask);
 outcome = trial_data.outcome(valid_mask);
 ```
 
-## Brain Regions / Recording Sites
-
-**[PROJECT-SPECIFIC: Your region names and colors]**
-
-```matlab
-region_colors = [R G B;   % RegionA
-                 R G B;   % RegionB
-                 R G B];  % RegionC
-```
-
 ## Experimental Conditions
 
 **[PROJECT-SPECIFIC: Your condition definitions]**
 
 | Condition | Description | Duration |
 |-----------|-------------|----------|
-| short_delay | [Description] | [Duration] |
-| long_delay | [Description] | [Duration] |
+| condition_A | [Description] | [Duration] |
+| condition_B | [Description] | [Duration] |
 
 ## Statistical Standards
 
@@ -324,7 +314,7 @@ To adapt this generic agent for your project:
 1. **Replace placeholders:**
    - `Subject1/2/3/4` → Your actual subject identifiers
    - `RegionA/B/C` → Your actual region/site names
-   - `short_delay/long_delay` → Your actual condition names
+   - `condition_A/condition_B` → Your actual condition names
    - `data/[subject]/[session]_*.mat` → Your actual file patterns
 
 2. **Define your project specifics:**
