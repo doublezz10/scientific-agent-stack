@@ -36,6 +36,7 @@ permissions:
     analysis-builder: "allow"
     workflow-checker: "allow"
     viz-curator: "allow"
+    vision-reviewer: "allow"
     reviewer-2: "allow"
     contextscout: "allow"
     task-manager: "allow"

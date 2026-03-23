@@ -1,10 +1,10 @@
 ---
-id: viz-curator-generic
+id: viz-curator
 name: VizCurator
-description: "Publication figure review and curation for scientific data visualization (generic/domain-agnostic version)"
+description: "Publication figure review and curation for scientific data visualization"
 category: subagents/scientific
 type: subagent
-version: 1.0.0
+version: 1.1.0
 author: zach
 mode: subagent
 temperature: 0.2
@@ -18,7 +18,7 @@ permissions:
   read:
     "**/*": "allow"
   task:
-    kimi: "allow"
+    vision-reviewer: "allow"
     "*": "deny"
 tags:
   - publication
