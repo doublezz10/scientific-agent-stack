@@ -2,10 +2,10 @@
 id: analysis-builder
 name: AnalysisBuilder
 description: "Domain-generic scientific analysis planning agent"
-category: subagents/scientific
-type: subagent
+category: scientific
+type: standard
 version: 1.0.0
-mode: subagent
+mode: primary
 temperature: 0.3
 # GENERIC VERSION: Remove all project-specific details
 # Replace Subject1/2/3/4, RegionA/B/C, condition_A/condition_B with your actual naming

@@ -1,12 +1,12 @@
 ---
-id: workflow-checker-generic
-name: WorkflowChecker (Generic)
+id: workflow-checker
+name: WorkflowChecker
 description: "Language-agnostic workflow and convention verification for scientific data analysis"
-category: subagents/scientific
-type: subagent
+category: scientific
+type: standard
 version: 1.0.0
 author: zach
-mode: subagent
+mode: primary
 temperature: 0.1
 note: "This is a GENERIC/TEMPLATE version. Replace project-specific constants (ROW_INDICES, REGION_MAPPING, etc.) with your domain values before use."
 tools:

@@ -2,11 +2,11 @@
 id: viz-curator
 name: VizCurator
 description: "Publication figure review and curation for scientific data visualization"
-category: subagents/scientific
-type: subagent
+category: scientific
+type: standard
 version: 1.1.0
 author: zach
-mode: subagent
+mode: primary
 temperature: 0.2
 note: "Generic template — adapt color palettes, region mappings, and domain-specific conventions for your project"
 tools:
