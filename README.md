@@ -12,7 +12,7 @@ A collection of specialized agents for OpenCode that provide structured, domain-
 
 ```bash
 # Install OpenCode CLI (https://opencode.ai)
-git clone https://github.com/YOUR_USERNAME/scientific-agent-stack.git
+git clone https://github.com/doublezz10/scientific-agent-stack.git
 cd scientific-agent-stack
 cp -r scientific/* ~/.config/opencode/agent/subagents/
 cp -r infrastructure/* ~/.config/opencode/agent/subagents/
@@ -22,46 +22,32 @@ cp -r infrastructure/* ~/.config/opencode/agent/subagents/
 
 ```bash
 opencode --agent ScientificAgent
-> "new analysis: I want to test whether my experimental manipulation affects behavior"
-> "check my script: Analysis/run_model.m"
-> "review my figures for journal submission"
-> "critique my main findings"
+```
+
+Try saying:
+```
+"new analysis: I want to test whether my experimental manipulation affects behavior"
+"check my script: Analysis/run_model.m"
+"review my figures for journal submission"
+"critique my main findings"
 ```
 
 ---
 
 ## How It Works
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                         YOU                                          │
-│    "I want to analyze how X affects Y in my experiment"           │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                    SCIENTIFICAGENT (Primary)                         │
-│                     "The Orchestrator"                               │
-│                                                                      │
-│   Routes requests to the right agent:                                │
-│   • Simple questions → Answers directly                             │
-│   • New analysis → AnalysisBuilder                                  │
-│   • Code review → WorkflowChecker                                   │
-│   • Figure quality → VizCurator                                     │
-│   • Critique results → Reviewer2                                    │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                    SPECIALIZED AGENTS                                 │
-│                                                                      │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌────────────┐ │
-│  │AnalysisBuild│  │WorkflowCheck│  │VizCurator   │  │ Reviewer2  │ │
-│  │    er       │  │    er       │  │             │  │            │ │
-│  │   "Plan"    │  │  "Review"   │  │ "Curate"    │  │  "Critic"  │ │
-│  └─────────────┘  └─────────────┘  └─────────────┘  └────────────┘ │
-└─────────────────────────────────────────────────────────────────────┘
-```
+**You** request something
+
+    -> ScientificAgent (orchestrator)
+        -> Routes to right specialist
+        -> Or answers directly
+
+**Specialists:**
+
+- AnalysisBuilder - Plan new analyses
+- WorkflowChecker - Review code
+- VizCurator - Review figures
+- Reviewer2 - Critique findings
 
 ---
 
@@ -108,69 +94,21 @@ opencode --agent ScientificAgent
 Here's how these agents work together across a typical analysis:
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    SCIENTIFIC ANALYSIS WORKFLOW                       │
-└─────────────────────────────────────────────────────────────────────┘
+1. NEW ANALYSIS
+   -> AnalysisBuilder
+      Creates plan with inputs, outputs, approach, statistics
 
-   ┌─────────────────┐
-   │  NEW ANALYSIS   │
-   │  Call:          │
-   │  AnalysisBuilder│
-   └────────┬────────┘
-            ▼
-   ┌─────────────────────────────────────────────────────────────┐
-   │  Creates a plan:                                           │
-   │  • Surveys existing work                                    │
-   │  • Defines inputs, outputs, intermediates                 │
-   │  • Specifies analysis approach                             │
-   │  Output: Structured plan document                          │
-   └─────────────────────────────────────────────────────────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │  WRITING CODE  │
-   │  Call:         │
-   │  WorkflowChecker│
-   └────────┬────────┘
-            ▼
-   ┌─────────────────────────────────────────────────────────────┐
-   │  Reviews code:                                              │
-   │  • Logic: does code do what it claims?                    │
-   │  • Conventions: naming, filtering, parameters             │
-   │  • Common bugs: dimension mismatches, NaN propagation      │
-   │  Output: Structured review with severity levels            │
-   └─────────────────────────────────────────────────────────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │  MAKING FIGURES │
-   │  Call:          │
-   │  VizCurator     │
-   └────────┬────────┘
-            ▼
-   ┌─────────────────────────────────────────────────────────────┐
-   │  Ensures:                                                   │
-   │  • Journal-specific dimensions and DPI                    │
-   │  • Consistent typography and colors                         │
-   │  • Colorblind-safe palettes                                │
-   │  Output: Publication-ready figures                         │
-   └─────────────────────────────────────────────────────────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │  ANALYSIS DONE  │
-   │  Call:          │
-   │  Reviewer2      │
-   └────────┬────────┘
-            ▼
-   ┌─────────────────────────────────────────────────────────────┐
-   │  Attacks from multiple angles:                              │
-   │  • Statistical validity (power, multiple comparisons)      │
-   │  • Alternative interpretations                             │
-   │  • Methodological concerns                                 │
-   │  • Replicability                                          │
-   │  Output: Structured critique with severity (FATAL/POLISH)  │
-   └─────────────────────────────────────────────────────────────┘
+2. WRITING CODE
+   -> WorkflowChecker
+      Reviews logic, conventions, catches bugs
+
+3. MAKING FIGURES
+   -> VizCurator
+      Ensures journal specs, typography, colorblind-safe
+
+4. ANALYSIS DONE
+   -> Reviewer2
+      Attacks from multiple angles (statistical, logical, replicability)
 ```
 
 ---
@@ -193,7 +131,7 @@ Call: "new analysis", "plan this", "start from scratch"
 - Researches relevant methods
 - Produces structured plan with:
   - Clear inputs, outputs, intermediates
-  - Analysis approach (debug → full → time-resolved if applicable)
+  - Analysis approach (debug -> full -> time-resolved if applicable)
   - Statistical approach
   - Success criteria and acceptance gates
 
@@ -263,11 +201,12 @@ Call: "review plots", "check figures", "does this look right"
 - Layout follows Gestalt principles?
 
 **Journal specifications:**
-| Journal | Single Column | Double Column | Min Font |
-|---------|--------------|--------------|----------|
-| Nature | 89 mm | 183 mm | 7 pt |
-| Cell/Neuron | 89 mm | 183 mm | 8 pt |
-| Science | 89 mm | 183 mm | 7 pt |
+
+| Journal    | Single Column | Double Column | Min Font |
+|------------|--------------|--------------|----------|
+| Nature     | 89 mm        | 183 mm       | 7 pt     |
+| Cell/Neuron| 89 mm        | 183 mm       | 8 pt     |
+| Science    | 89 mm        | 183 mm       | 7 pt     |
 
 **Critical rules:**
 - No truncated axes
@@ -308,7 +247,7 @@ Call: "critique", "find holes", "devil's advocate"
 3. **Methodological correctness**
    - Right time window aligned?
    - Parameters justified?
-   - preprocessing appropriate?
+   - Preprocessing appropriate?
 
 4. **Replicability**
    - Robust to leave-one-out?
@@ -320,10 +259,10 @@ Call: "critique", "find holes", "devil's advocate"
    - Findings likely generalize?
 
 **Severity classification:**
-- 🔴 **FATAL**: Result likely wrong — must fix
-- 🟡 **POLISH**: Weakened but may hold — should address
-- 🟢 **SUGGEST**: Would strengthen — consider in revision
-- 🔵 **INFO**: Point for consideration — no action needed
+- FATAL: Result likely wrong -- must fix
+- POLISH: Weakened but may hold -- should address
+- SUGGEST: Would strengthen -- consider in revision
+- INFO: Point for consideration -- no action needed
 
 **Example usage:**
 ```
@@ -349,30 +288,15 @@ These agents provide foundational capabilities from [OpenAgentsControl](https://
 
 ## Decision Guide
 
-```
-START: What do you need?
+**What do you need?**
 
-├── "I have a new analysis idea"
-│   └── → AnalysisBuilder
-│
-├── "I wrote some code and want it reviewed"
-│   └── → WorkflowChecker
-│
-├── "I'm ready to make figures"
-│   └── → VizCurator
-│
-├── "I finished an analysis and want critique"
-│   └── → Reviewer2
-│
-├── "I need to find a file"
-│   └── → ContextScout
-│
-├── "My task is complex and needs breakdown"
-│   └── → TaskManager
-│
-└── "I need documentation"
-    └── → DocWriter
-```
+- "I have a new analysis idea" -> AnalysisBuilder
+- "I wrote some code and want it reviewed" -> WorkflowChecker
+- "I'm ready to make figures" -> VizCurator
+- "I finished an analysis and want critique" -> Reviewer2
+- "I need to find a file" -> ContextScout
+- "My task is complex and needs breakdown" -> TaskManager
+- "I need documentation" -> DocWriter
 
 ---
 
@@ -414,10 +338,10 @@ mkdir -p .opencode/context/
 ```
 
 Create files like:
-- `project.md` — Your subjects, task design, data structure
-- `conventions.md` — Naming, file organization
-- `statistics.md` — Your statistical approach
-- `parameters.md` — Task timing, measurement parameters
+- `project.md` -- Your subjects, task design, data structure
+- `conventions.md` -- Naming, file organization
+- `statistics.md` -- Your statistical approach
+- `parameters.md` -- Task timing, measurement parameters
 
 ### 2. Agents will read your context
 
@@ -431,7 +355,7 @@ The agents reference your context files for project-specific details. See `AGENT
 2. **Human in the loop**: Agents propose, humans approve
 3. **Structured checklists**: Systematic verification, nothing missed
 4. **Severity classification**: Fatal flaws vs. polish issues
-5. **Three-phase pattern**: Debug → Scale → Time-resolved (when applicable)
+5. **Three-phase pattern**: Debug -> Scale -> Time-resolved (when applicable)
 
 ---
 
